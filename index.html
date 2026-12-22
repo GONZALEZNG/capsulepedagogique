@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mamie Tarte : où ça se range ?</title>
+<style>
+:root{--bg:#fff8f0;--card:#fff;--tx:#2a2233;--mut:#6a6079;--pri:#7c3aed;--pri2:#db2777;--ok:#15803d;--ko:#b93a0a;--bd:#eadff5;--warn:#fff1e0;--good:#e8f8ee;--b:#0e6d80;--b2:#e0f3f6;--c:#96276e;--c2:#fce8f4;--or:#ffe08a;--ortx:#2a2233}
+@media (prefers-color-scheme:dark){:root{--bg:#17131f;--card:#241d30;--tx:#f3eefb;--mut:#b9aecb;--pri:#a987f7;--bd:#3f3353;--warn:#3b2616;--good:#16301f;--ok:#4ade80;--ko:#fb923c;--b:#5cc9dd;--b2:#143039;--c:#f08cc9;--c2:#3a1b31;--or:#5a4510;--ortx:#fff3cf;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.45}
+.w{max-width:820px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:1.5rem;margin:6px 0 2px;color:var(--pri)}
+h2{font-size:1.2rem;margin:2px 0 10px;line-height:1.3}
+p{margin:0 0 10px}
+.sub{color:var(--mut);font-size:.92rem;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(124,58,237,.08)}
+.jauges{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.j{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px 14px;box-shadow:0 2px 10px rgba(124,58,237,.08)}
+.j span{font-size:.85rem;color:var(--mut)}.j b{display:block;font-size:1.45rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.bar{position:relative;height:9px;background:var(--bd);border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7c3aed,#ec4899);transition:width .7s}
+.j.top .bar i{background:#22a05a}.j small{font-size:.78rem;color:var(--mut)}
+.d{font-size:.85rem;font-weight:700;margin-left:6px}.up{color:var(--ok)}.dn{color:var(--ko)}
+.tag{display:inline-block;font-size:.85rem;font-weight:700;color:var(--pri);margin-bottom:4px}
+.o{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--tx);border:2px solid var(--bd);border-radius:14px;padding:12px;margin:8px 0;font:inherit;cursor:pointer;transition:.15s;min-height:58px}
+.o>i{font-style:normal;font-size:1.7rem;line-height:1;flex:none;width:38px;text-align:center}.o b{display:block}.o small{color:var(--mut);font-size:.87rem}
+.o:hover:not(:disabled){border-color:var(--pri);transform:translateY(-1px)}.o:disabled{cursor:default}
+.o.juste{border-color:var(--ok);background:var(--good)}.o.faux{border-color:var(--ko);background:var(--warn)}
+button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.msg{border-radius:12px;padding:10px 12px;margin:8px 0;font-size:.95rem}.g{background:var(--good)}.w2{background:var(--warn)}
+.btn{display:block;width:100%;min-height:50px;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(90deg,#7c3aed,#c9247a);cursor:pointer;margin-top:12px}
+.btn:hover{filter:brightness(1.1)}.btn.s{background:transparent;color:var(--pri);border:2px solid var(--pri)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.chip{font-size:.85rem;border-radius:20px;padding:4px 11px}.chip.b{background:var(--b2);color:var(--b)}.chip.c{background:var(--c2);color:var(--c)}
+.tr{font-weight:700;font-size:.92rem;margin:10px 0 2px}.tr.b{color:var(--b)}.tr.c{color:var(--c)}
+.act{position:sticky;top:0;z-index:3;text-align:center}
+.etq{display:inline-block;font-weight:700;font-size:1.18rem;padding:12px 22px;border-radius:14px;color:#fff;background:linear-gradient(90deg,#7c3aed,#c9247a);box-shadow:0 5px 14px rgba(124,58,237,.3)}
+.act .msg{text-align:left}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.doc{border-radius:16px;padding:12px;border:2px solid;min-width:0}.doc.b{background:var(--b2);border-color:var(--b)}.doc.c{background:var(--c2);border-color:var(--c)}
+.doc h3{margin:0;font-size:1.05rem}.doc.b h3{color:var(--b)}.doc.c h3{color:var(--c)}.doc>small{display:block;font-size:.83rem;color:var(--mut);margin-bottom:8px}
+.case{display:block;width:100%;background:var(--card);color:inherit;border:2px dashed;border-radius:12px;padding:8px 10px;margin-top:8px;min-height:62px;text-align:left;font:inherit}
+.b .case{border-color:var(--b)}.c .case{border-color:var(--c)}
+.case.jeu{cursor:pointer}.case.jeu:hover{background:var(--warn)}.case.vise{border-style:solid;box-shadow:0 0 0 3px var(--or)}
+.case strong{font-size:.98rem}.case em{font-style:normal;font-size:.8rem;color:var(--mut);display:block}
+.lg{display:flex;justify-content:space-between;gap:8px;font-size:.88rem;padding:4px 0;border-top:1px solid var(--bd);margin-top:3px}
+.lg b{white-space:nowrap;font-variant-numeric:tabular-nums}.lg.neuf{animation:neuf 1.6s}@keyframes neuf{0%,60%{background:var(--or)}}
+.lg.res{background:var(--or);color:var(--ortx);border-radius:8px;padding:5px 8px;border:0;font-weight:700}
+.tot{display:flex;justify-content:space-between;font-weight:700;margin-top:8px;padding-top:6px;border-top:2px solid;font-size:.95rem}
+.non{animation:non .35s}@keyframes non{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.vol{position:fixed;z-index:9;pointer-events:none;margin:0}
+details{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 16px;margin:12px 0}summary{cursor:pointer;font-weight:700}ul{padding-left:20px;margin:6px 0}
+.mar{list-style:none;padding:0;margin:0 0 12px}.mar li{display:flex;justify-content:space-between;align-items:center;gap:8px;border:2px dashed var(--c);border-radius:12px;padding:8px 12px;margin-top:6px;min-height:46px}.mar li.on{background:var(--c2);border-style:solid}.mar small{display:block;color:var(--mut);font-size:.84rem}.mar li>b{white-space:nowrap}
+.mots{display:flex;flex-wrap:wrap;gap:8px}.mot,.pg{font:inherit;font-weight:700;color:var(--tx);background:var(--card);border:2px solid var(--pri);border-radius:14px;padding:10px 16px;min-height:46px;cursor:pointer}
+.pg{border-color:var(--bd);font-weight:400}.pg[aria-pressed=true]{border-color:var(--pri);font-weight:700}
+.big{font-size:1.75rem;font-weight:800;text-align:center;margin:4px 0 10px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:10px 0}.trio div{border:1px solid var(--bd);border-radius:14px;padding:10px 4px}.trio b{display:block;font-size:1.3rem}.trio span{font-size:.83rem;color:var(--mut)}
+textarea{width:100%;min-height:80px;font:inherit;border:2px solid var(--bd);border-radius:12px;padding:10px;background:var(--bg);color:inherit}
+.hero{display:block;width:100%;max-height:210px;margin:0 auto 12px}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:8;pointer-events:none}
+@media(max-width:620px){.docs{gap:8px}.doc{padding:8px}.case{padding:7px;min-height:56px}.lg{display:block;font-size:.82rem}.lg b{display:block}.tot{display:block;font-size:.85rem}.tot b{display:block}.doc h3{font-size:.95rem}.j{padding:9px 10px}.j b{font-size:1.2rem}.j .d{display:block;margin:0}.card{padding:14px}.act{padding:10px}.etq{font-size:1.02rem;padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>🥧 Mamie Tarte : où ça se range ?</h1>
+<p class="sub">Chaque décision laisse des traces dans le bilan et dans le compte de résultat. À vous de les trouver !</p>
+<div id="ja"></div><main id="m"></main><div id="docs"></div><div id="aide"></div>
+</div>
+<script>
+/* Facultatif : collez ici le lien de « Mission Résultat Net » pour afficher un bouton bonus à la fin. */
+var LIEN_SIMULATEUR="";
+
+var $=function(x){return document.getElementById(x)};
+function nb(t){return t.replace(/ ([?!:;»€%])/g,"\u00a0$1").replace(/« /g,"«\u00a0").replace(/(\d) (k€|jours)/g,"$1\u00a0$2")}
+function r1(n){return Math.round(n*10)/10}
+function f(n){return r1(n).toLocaleString("fr-FR").replace("-","−")+"\u00a0k€"}
+function sg(n){return (n>0?"+":"−")+f(Math.abs(n)).replace("−","")}
+function mel(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var calme=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* Situation de départ, en k€. inv, emp, dst, dcr, dfo = variations de l'année. */
+var S0={ca:400,ach:160,ce:80,imp:10,pers:120,am:15,it:5,inv:0,amf:0,emp:0,dst:0,dcr:0,dfo:0,mat:0};
+function calc(s){var m=s.ca-s.ach,va=m-s.ce,e=va-s.imp-s.pers,av=e-s.am-s.amf-s.it,is=Math.max(0,Math.round(av*2.5)/10),rn=r1(av-is),x={ca:s.ca,m:m,va:va,e:e,rn:rn,is:is,
+ four:s.inv-s.amf,mob:90-s.am+s.mat,sto:5+s.dst,cre:2+s.dcr,cap:55,emp:40+s.emp,fou:12+s.dfo,
+ mat:s.ach,sal:s.pers,int:s.it,aut:s.ce+s.imp+s.am+s.amf};
+ x.bqe=r1(20+rn+s.am+s.amf-10-s.inv-s.mat-s.dst-s.dcr+s.dfo+s.emp);x.ta=r1(x.four+x.mob+x.sto+x.cre+x.bqe);x.tp=r1(x.cap+rn+x.emp+x.fou);return x}
+
+var LIG={four:["a","Le nouveau four"],sto:["a","Farine en réserve"],cre:["a","Factures non payées par les clients"],bqe:["a","Argent sur le compte"],mob:["a","Mobilier et matériel"],
+ cap:["p","Capital apporté"],emp:["p","Emprunt restant à rembourser"],fou:["p","Factures du meunier à payer"],
+ ca:["r","Tartes vendues"],mat:["c","Farine et matières utilisées"],sal:["c","Salaires de l’équipe"],aut:["c","Loyer, énergie, taxes, usure"],int:["c","Intérêts de l’emprunt"],is:["c","Impôt"]};
+var POURQUOI={four:"Vous le gardez plusieurs années : il fait partie de ce que vous possédez.",emp:"Vous devez cet argent à la banque : c’est une dette.",int:"C’est le prix du prêt pour l’année : une charge.",sto:"Elle n’est pas encore utilisée : elle vous appartient, c’est du stock.",mat:"Elles ont servi à fabriquer les tartes : elles sont consommées, c’est une charge.",fou:"Vous devez cet argent au meunier : c’est une dette.",ca:"C’est ce que l’activité rapporte, même si le client n’a pas encore payé.",cre:"On vous doit cet argent : c’est une créance.",sal:"C’est le travail de l’année : une charge.",bqe:"C’est l’argent que vous possédez à cette date."};
+var OU={a:"à l’actif du bilan",p:"au passif du bilan",r:"dans les produits du compte de résultat",c:"dans les charges du compte de résultat"};
+var NOM={a:["Actif","Ce que je possède"],p:["Passif","Comment c’est financé"],r:["Produits","Ce que l’activité rapporte"],c:["Charges","Ce que l’activité consomme"]};
+
+var SC=[
+{t:"Le four",q:"Votre vieux four consomme trop et menace de lâcher. Que faites-vous ?",k:["four","emp","int"],o:[
+ {i:"🔥",t:"Four neuf, emprunt de 30 k€",s:"Il coûte 40 k€. Vous payez 10 k€ avec votre compte.",fx:{inv:40,emp:30,amf:4,it:2,ce:-6,ca:10,ach:4},m:"Moins d’énergie et de plus belles tartes : votre résultat progresse.",w:"Vous avez sorti 40 k€ pour le four, mais seuls l’usure de l’année et les intérêts sont des charges."},
+ {i:"🏦",t:"Four neuf, emprunt de 40 k€",s:"La banque finance tout, avec plus d’intérêts.",fx:{inv:40,emp:40,amf:4,it:3,ce:-6,ca:10,ach:4},m:"Votre compte reste bien rempli.",w:"Cet argent n’est pas gagné : votre dette augmente de 40 k€, et les intérêts rognent le résultat."},
+ {i:"♻️",t:"Four d’occasion, emprunt de 10 k€",s:"Il coûte 15 k€. Moins cher, mais sans garantie.",fx:{inv:15,emp:10,amf:3,it:1,ce:-1},m:"Une dette plus légère.",w:"Il économise peu d’énergie : votre résultat n’en profite pas.",
+  fu:{q:"La veille de Noël, le four d’occasion tombe en panne ! Que faites-vous ?",o:[
+   {i:"🔧",t:"Le faire réparer en urgence",s:"4 k€, mais les bûches seront prêtes.",fx:{ce:4},m:"Vos ventes de Noël sont sauvées.",w:"La réparation est consommée dans l’année : c’est une charge, le résultat baisse."},
+   {i:"🙅",t:"Annuler les commandes de Noël",s:"Aucune dépense, mais des clients déçus.",fx:{ca:-12,ach:-5},m:"Vous n’avez rien dépensé en réparation.",w:"Vos ventes reculent plus que vos achats : le résultat baisse encore plus."}]}}]},
+{t:"Le meunier",q:"Vous renégociez vos achats de farine. Quelle est votre stratégie ?",k:["sto","mat","fou"],o:[
+ {i:"📦",t:"Acheter en gros",s:"Belle remise, mais 15 k€ de réserve en plus.",fx:{ach:-8,dst:15},m:"La remise réduit vos charges : le résultat monte.",w:"Pourtant votre compte baisse : 15 k€ dorment en sacs de farine. Ils sont au bilan, pas en charges.",
+  fu:{q:"Il fait humide : une partie de la réserve risque de s’abîmer. Que faites-vous ?",o:[
+   {i:"🎪",t:"Lancer une semaine de la tarte",s:"Petits prix pour utiliser 8 k€ de réserve.",fx:{ca:10,ach:8,dst:-8,ce:1},m:"Le stock se transforme en ventes, donc en argent.",w:"La farine quitte le bilan et devient une charge au moment où elle est utilisée."},
+   {i:"🤞",t:"Attendre que ça passe",s:"Avec un peu de chance…",fx:{ach:4,dst:-4},m:"Vous n’avez rien changé à votre organisation.",w:"4 k€ de farine finissent à la poubelle : ils sortent du stock et deviennent une charge, sans aucune vente."}]}},
+ {i:"🤝",t:"Payer le meunier à 60 jours",s:"Même prix, mais vous payez plus tard.",fx:{dfo:12},m:"12 k€ restent plus longtemps sur votre compte.",w:"Le résultat n’a pas bougé d’un euro : seul le bilan a changé, avec une dette plus grande."},
+ {i:"🗑️",t:"Traquer le gaspillage",s:"Produire au plus juste, avec un logiciel de suivi.",fx:{ach:-8,ce:1,dst:-2},m:"Moins de matières consommées : le résultat et le compte progressent ensemble.",w:"Le logiciel est une petite charge en plus."}]},
+{t:"Les entreprises",q:"Des entreprises du quartier veulent vos tartes pour leurs réunions. Que proposez-vous ?",k:["ca","cre"],o:[
+ {i:"🏢",t:"Gros contrat, paiement à 60 jours",s:"Beaucoup de ventes, payées plus tard.",fx:{ca:35,ach:14,pers:8,ce:3,dcr:12},m:"Les ventes comptent tout de suite dans le résultat.",w:"Mais 12 k€ ne sont pas encore encaissés : le résultat monte, l’argent attend.",
+  fu:{q:"Décembre : votre plus gros client n’a toujours pas payé. Que faites-vous ?",o:[
+   {i:"📞",t:"Relancer et proposer un petit geste",s:"Remise de 1 k€ s’il règle maintenant.",fx:{ca:-1,dcr:-10},m:"10 k€ de factures sont réglées : l’argent arrive enfin sur le compte.",w:"Votre remise réduit un peu les ventes, donc le résultat."},
+   {i:"⏳",t:"Attendre poliment",s:"Vous ne voulez pas le vexer.",fx:{dcr:4},m:"La relation reste bonne.",w:"4 k€ de plus restent en attente. Le résultat ne voit rien, mais votre compte le sent !"}]}},
+ {i:"🤝",t:"Contrat moyen, paiement à 30 jours",s:"Un volume raisonnable, une attente plus courte.",fx:{ca:20,ach:8,pers:4,ce:2,dcr:4},m:"Vos ventes progressent sans épuiser l’équipe.",w:"4 k€ de factures attendent d’être payées à la fin de l’année."},
+ {i:"📱",t:"Commande en ligne, paiement immédiat",s:"Tout est réglé d’avance, avec une commission.",fx:{ca:30,ach:12,ce:9,pers:4},m:"Vendu et encaissé en même temps : aucune attente.",w:"La commission de la plateforme est une charge : elle mange une partie du gain."}]},
+{t:"L’équipe",q:"Le samedi, la file d’attente déborde sur le trottoir. Que décidez-vous ?",k:["sal"],o:[
+ {i:"🎓",t:"Former l’équipe à la vente",s:"Un café avec la tarte ?",fx:{pers:4,ca:18,ach:7},m:"Chaque client achète un peu plus : les ventes montent.",w:"La formation est une charge de l’année, même si ses effets durent."},
+ {i:"👥",t:"Embaucher un vendeur",s:"Plus de clients servis, un salaire en plus.",fx:{pers:26,ca:46,ach:17},m:"La file avance et les ventes bondissent.",w:"Le salaire absorbe presque tout le gain : vendre plus ne suffit pas."},
+ {i:"✂️",t:"Réduire les heures",s:"Une grosse économie sur les salaires.",fx:{pers:-20},m:"Les charges baissent tout de suite.",w:"Mais qui va servir les clients du samedi ?",
+  fu:{q:"Des clients repartent sans acheter. Votre réaction ?",o:[
+   {i:"🖥️",t:"Acheter une caisse rapide",s:"10 k€, payés comptant.",fx:{mat:8,am:2,ca:-10,ach:-4},m:"La file se fluidifie : vous limitez les pertes.",w:"La caisse rejoint l’actif du bilan. Seule son usure est une charge, mais votre compte baisse de 10 k€."},
+   {i:"🚶",t:"Laisser faire",s:"Ils reviendront bien…",fx:{ca:-32,ach:-11},m:"Vous ne dépensez rien.",w:"Les ventes perdues effacent l’économie sur les salaires."}]}}]},
+{t:"L’imprévu",q:"Le prix du beurre s’envole : 16 k€ de matières en plus sur l’année ! Comment réagissez-vous ?",k:["bqe"],o:[
+ {i:"🏷️",t:"Augmenter vos prix de 4 %",s:"Les clients paient une partie de la hausse.",fx:{ach:16,ca:14},m:"Vos ventes compensent une grande partie du choc.",w:"Certains clients font la grimace…",
+  fu:{q:"Des habitués parlent d’aller chez le concurrent. Que faites-vous ?",o:[
+   {i:"🎁",t:"Créer une carte de fidélité",s:"3 k€ de cadeaux et d’outils.",fx:{ce:3},m:"Les habitués restent.",w:"La carte est une charge de plus."},
+   {i:"🤷",t:"Ne rien faire",s:"La qualité parlera d’elle-même.",fx:{ca:-12,ach:-4},m:"Vous achetez un peu moins de matières.",w:"Mais les ventes reculent davantage."}]}},
+ {i:"👩‍🍳",t:"Adapter les recettes",s:"Moins de beurre, plus de fruits de saison.",fx:{ach:8,ca:-2},m:"La moitié de la hausse est évitée.",w:"Quelques fidèles regrettent la recette d’origine."},
+ {i:"😬",t:"Absorber la hausse",s:"Les clients ne verront rien.",fx:{ach:16},m:"Vos clients sont contents.",w:"Toute la hausse devient une charge : elle réduit le résultat et le compte."}]}];
+
+var AIDE="<details><summary>💡 Besoin d’aide ? La fiche « 3 questions pour classer »</summary><ul><li><b>Est-ce que je le garde plus d’un an ?</b> Bilan, à l’actif.</li><li><b>Est-ce que je le dois à quelqu’un ?</b> Bilan, au passif.</li><li><b>Est-ce consommé ou vendu pendant l’année ?</b> Compte de résultat.</li><li><b>Et aussi à l’actif :</b> le stock, l’argent sur le compte et l’argent que l’on me doit.</li></ul></details>";
+var HERO="<svg class='hero' viewBox='0 0 600 210' role='img' aria-label='La boulangerie Mamie Tarte'><rect x='60' y='40' width='480' height='160' rx='10' fill='#f7dcc0'/><rect x='60' y='16' width='480' height='40' rx='10' fill='#7c3aed'/><text x='300' y='44' text-anchor='middle' font-size='23' font-weight='700' fill='#fff' font-family='Georgia,serif'>Chez Mamie Tarte</text>"+[0,1,2,3,4,5,6,7,8,9].map(function(i){var x=50+i*50;return "<path d='M"+x+" 56h50v22a25 18 0 0 1-50 0z' fill='"+(i%2?"#fff":"#ec4899")+"'/>"}).join("")+"<rect x='90' y='104' width='270' height='76' rx='6' fill='#dff3f6'/><rect x='90' y='160' width='270' height='8' fill='#a86b3c'/>"+[130,190,250,310].map(function(x,i){return "<ellipse cx='"+x+"' cy='154' rx='25' ry='8' fill='#c98a4b'/><path d='M"+(x-22)+" 152a22 13 0 0 1 44 0z' fill='"+["#e0455e","#f4b942","#8e3b8a","#e97b3a"][i]+"'/><circle cx='"+x+"' cy='138' r='3.5' fill='#fff'/>"}).join("")+"<rect x='405' y='100' width='90' height='100' rx='6' fill='#0e6d80'/><rect x='417' y='112' width='66' height='46' rx='4' fill='#dff3f6'/><circle cx='484' cy='168' r='4' fill='#f4b942'/><rect x='30' y='198' width='540' height='6' rx='3' fill='#c9b79f'/></svg>";
+
+var s,i,o,places,score,rates,errSig,qok,neufs,avant,file;
+function js(h){$("m").innerHTML=nb(h)}
+function haut(){window.scrollTo(0,0)}
+var der={};
+function jauges(){var x=calc(s),b=calc(S0);$("ja").innerHTML="<div class='jauges'>"+[["rn","🏆 Résultat net",20],["bqe","💰 Argent sur le compte",30]].map(function(j){var v=x[j[0]],d=r1(v-(der[j[0]]===undefined?v:der[j[0]]));return "<div class='j "+(v>=j[2]?"top":"")+"'><span>"+j[1]+"</span><b>"+f(v)+(d?"<span class='d "+(d>0?"up":"dn")+"' style='color:var(--"+(d>0?"ok":"ko")+")'>"+(d>0?"▲ ":"▼ ")+sg(d)+"</span>":"")+"</b><div class='bar'><i style='width:"+Math.max(2,Math.min(100,v/j[2]*100))+"%'></i></div><small>"+(v>=j[2]?"✅ Objectif atteint : ":"Objectif : ")+j[2]+"\u00a0k€"+"</small></div>"}).join("")+"</div>";der={rn:x.rn,bqe:x.bqe}}
+function ligne(k,x){var v=x[k];return "<div class='lg "+(neufs.indexOf(k)>=0?"neuf":"")+"'><span>"+LIG[k][1]+"</span><b>"+f(v)+"</b></div>"}
+function docs(jeu,tout){var x=calc(s),t=jeu?"button":"div",c=function(z){var h="";Object.keys(LIG).forEach(function(k){if(LIG[k][0]==z&&(places.indexOf(k)>=0||k=="mob"||k=="cap"||k=="aut"||(k=="is"&&tout)))h+=ligne(k,x)});
+  if(tout&&z=="p")h+="<div class='lg res'><span>Résultat de l’année</span><b>"+f(x.rn)+"</b></div>";
+  return "<"+t+" class='case "+(jeu?"jeu":"")+"' data-z='"+z+"'"+(jeu?" onclick='poser(\""+z+"\")'":"")+"><strong>"+NOM[z][0]+"</strong><em>"+NOM[z][1]+"</em>"+h+"</"+t+">"};
+ $("docs").innerHTML=nb("<div class='docs'><section class='doc b'><h3>📷 Le bilan</h3><small>La photo au 31 décembre</small>"+c("a")+c("p")+(tout?"<div class='tot'><span>⚖️ Actif = Passif</span><b>"+f(x.ta)+"</b></div>":"")+"</section><section class='doc c'><h3>🎬 Le compte de résultat</h3><small>Le film de l’année</small>"+c("r")+c("c")+(tout?"<div class='lg res' style='margin-top:8px'><span>Résultat net</span><b>"+f(x.rn)+"</b></div>":"")+"</section></div>");neufs=[]}
+
+function debut(){s=JSON.parse(JSON.stringify(S0));i=0;places=[];score=0;rates=[];errSig=0;qok=0;neufs=[];der={};$("docs").innerHTML="";$("aide").innerHTML="";jauges();
+ js("<div class='card'>"+HERO+"<h2>Vous reprenez la boulangerie !</h2><p>Dans un an, <b>Mme Lenoir, votre banquière</b>, vous reçoit. Elle attend trois choses :</p><ul><li>🏆 un <b>résultat net</b> d’au moins 20 k€ ;</li><li>💰 au moins <b>30 k€ sur le compte</b> ;</li><li>📂 un bilan et un compte de résultat <b>bien remplis</b> : 8 cartes sur 10.</li></ul><p>À chaque décision, vous rangez les traces qu’elle laisse. Attention : ce qui fait monter le résultat peut vider le compte !</p><button class='btn' onclick='scene(SC[0])'>C’est parti 🚀</button></div>")}
+
+function scene(sc,fu){file=sc;js("<div class='card'><span class='tag'>"+(fu?"⚡ Rebondissement":"Décision "+(i+1)+" sur "+SC.length+" : "+sc.t)+"</span><h2>"+sc.q+"</h2>"+sc.o.map(function(x,k){return "<button class='o' onclick='choix("+k+","+(fu?1:0)+")'><i>"+x.i+"</i><span><b>"+x.t+"</b><small>"+x.s+"</small></span></button>"}).join("")+"</div>");docs();$("aide").innerHTML="";haut()}
+function choix(k,fu){o=file.o[k];o.f=fu;avant=calc(s);for(var z in o.fx)s[z]=r1(s[z]+o.fx[z]);if(fu)effets();else{cartes=mel(file.k);nc=0;carte()}}
+
+var cartes,nc;
+function carte(){js("<div class='card act' id='act'><p class='sub'>"+o.i+" "+o.t+" : quelles traces ? Carte "+(places.length+1)+" sur 10</p><span class='etq' id='etq'>"+LIG[cartes[nc]][1]+"</span><p class='sub' style='margin:10px 0 0'>Touchez la bonne case 👇</p></div>");docs(true);$("aide").innerHTML=nb(AIDE);$("act").scrollIntoView({block:"start"})}
+function poser(z){var k=cartes[nc],b=LIG[k][0],ok=z==b,cible=document.querySelector("[data-z="+b+"]");
+ document.querySelectorAll(".case").forEach(function(x){x.disabled=true;x.classList.remove("jeu")});
+ if(ok)score++;else{rates.push(k);document.querySelector("[data-z="+z+"]").classList.add("non")}
+ cible.classList.add("vise");places.push(k);
+ var e=$("etq"),r=e.getBoundingClientRect(),t=cible.getBoundingClientRect();
+ function fini(){var d=document.createElement("div");d.innerHTML=nb(ligne(k,calc(s)));d.firstChild.classList.add("neuf");cible.appendChild(d.firstChild)}
+ if(calme||!e.animate)fini();else{var v=e.cloneNode(true);v.removeAttribute("id");v.className="etq vol";v.style.left=r.left+"px";v.style.top=r.top+"px";document.body.appendChild(v);
+  v.animate([{transform:"none",opacity:1},{transform:"translate("+(t.left+t.width/2-r.left-r.width/2)+"px,"+(t.top+t.height/2-r.top-r.height/2)+"px) scale(.5) rotate("+(ok?0:-6)+"deg)",opacity:.75}],{duration:650,delay:ok?0:350,easing:"cubic-bezier(.3,.8,.4,1)",fill:"both"}).onfinish=function(){v.remove();fini()}}
+ nc++;var der1=nc==cartes.length;
+ $("act").innerHTML=nb("<b style='font-size:1.1rem'>"+LIG[k][1]+"</b><div class='msg "+(ok?"g":"w2")+"' role='status'><b>"+(ok?"✅ Bien rangé !":"❌ Pas tout à fait.")+"</b> "+(ok?"":"La carte va "+OU[b]+". ")+POURQUOI[k]+"</div><button class='btn' onclick='"+(der1?"effets()":"carte()")+"'>"+(der1?"Voir les répercussions 👀":"Carte suivante →")+"</button>");
+ $("act").querySelector(".btn").focus({preventScroll:true})}
+
+function effets(){var a=calc(s),B=["four","mob","sto","cre","bqe","emp","fou"],C=["ca","mat","sal","aut","int","is","rn"];
+ function ch(L,c){var h=L.map(function(k){var d=r1(a[k]-avant[k]);if(!d)return "";neufs.push(k);return "<span class='chip "+c+"'>"+(k=="rn"?"<b>Résultat net":LIG[k][1])+" "+sg(d)+(k=="rn"?"</b>":"")+"</span>"}).join("");return h?"<div class='chips'>"+h+"</div>":"<p class='sub'>Aucun changement !</p>"}
+ var hb=ch(B,"b"),hc=ch(C,"c");jauges();
+ js("<div class='card'><span class='tag'>Répercussions</span><h2>"+o.i+" "+o.t+"</h2><div class='msg g'>✅ "+o.m+"</div><div class='msg w2'>⚠️ "+o.w+"</div><p class='tr b'>📷 Ce qui change dans le bilan</p>"+hb+"<p class='tr c'>🎬 Ce qui change dans le compte de résultat</p>"+hc+"<button class='btn' onclick='suite()'>"+(o.fu?"Mais voilà que… ⚡":i<SC.length-1?"Décision suivante →":"Fin de l’année : rendez-vous à la banque 🏦")+"</button></div>");docs();$("aide").innerHTML="";haut()}
+function suite(){if(o.fu){scene(o.fu,1);return}i++;if(i<SC.length)scene(SC[i]);else banque()}
+
+function banque(){js("<div class='card'><span class='tag'>🏦 Le rendez-vous</span><h2>Mme Lenoir ouvre votre dossier</h2><p>« Vos deux documents sont complets. Regardez la ligne jaune : <b>le résultat du film vient s’inscrire sur la photo, au passif</b>. Et l’actif est égal au passif. »</p><p>« Maintenant, prouvez-moi que vous savez les lire. »</p><button class='btn' onclick='cascade()'>Je suis prêt →</button></div>");docs(false,true);haut()}
+
+var SIG=[["ca","Chiffre d’affaires","Toutes mes ventes"],["m","Marge","J’ai enlevé les matières utilisées"],["va","Valeur ajoutée","J’ai enlevé le loyer, l’énergie, l’assurance"],["e","EBE","J’ai enlevé les salaires et les taxes"],["rn","Résultat net","J’ai enlevé l’usure, les intérêts et l’impôt"]];
+var IND=["On part de tout ce que l’on vend.","On enlève d’abord le coût des matières utilisées.","On enlève ensuite le loyer, l’énergie et l’assurance.","On enlève ensuite les salaires et les taxes.",""],pas,ms;
+function cascade(){pas=0;ms=mel(SIG);js("<div class='card'><span class='tag'>🏦 Question 1 sur 5</span><h2>« Montrez-moi comment vous arrivez à votre résultat. »</h2><p class='sub'>Descendez l’escalier : touchez les étapes dans l’ordre. Vos propres chiffres apparaîtront.</p><ol class='mar' id='mar'></ol><div class='mots' id='mots'></div><div id='s'></div></div>");marches();haut()}
+function marches(){var x=calc(s);$("mar").innerHTML=SIG.map(function(g,k){return "<li class='"+(k<pas?"on":"")+"' style='margin-left:"+k*4+"%'>"+(k<pas?"<span><b>"+g[1]+"</b><small>"+g[2]+"</small></span><b>"+f(x[g[0]])+"</b>":"<span>Marche "+(k+1)+"</span>")+"</li>"}).join("");$("mots").innerHTML=ms.filter(function(g){return SIG.indexOf(g)>=pas}).map(function(g){return "<button class='mot' onclick='marche("+SIG.indexOf(g)+",this)'>"+g[1]+"</button>"}).join("")}
+function marche(k,b){if(k!=pas){errSig++;b.classList.remove("non");void b.offsetWidth;b.classList.add("non");$("s").innerHTML=nb("<div class='msg w2' role='status'><b>Pas encore.</b> "+IND[pas]+"</div>");return}pas++;marches();if(pas<5)$("s").innerHTML="";else{if(!errSig)qok++;$("s").innerHTML=nb("<div class='msg g' role='status'><b>✅ Cascade complète !</b> Voilà où partent vos ventes, marche après marche.</div><button class='btn' onclick='question(0)'>Question suivante →</button>")}}
+
+function QB(){var x=calc(s);return [
+ {q:"« Votre commerce est-il rentable cette année ? Quel document ouvrez-vous ? »",o:[["📷","Le bilan"],["🎬","Le compte de résultat"]],v:1,e:"Le film de l’année montre ce que vous avez gagné et consommé : votre résultat est de "+f(x.rn)+"."},
+ {q:"« Combien devez-vous encore, et à qui ? Quel document ouvrez-vous ? »",o:[["📷","Le bilan"],["🎬","Le compte de résultat"]],v:0,e:"Au passif, la photo montre vos dettes : "+f(x.emp)+" à la banque et "+f(x.fou)+" au meunier."},
+ {q:"« Cette année, vous m’avez remboursé 10 k€ de capital. Où le voit-on ? »",o:[["🎬","Dans les charges : l’argent est sorti du compte"],["📷","Au bilan : votre dette et votre compte ont baissé"]],v:1,e:"Rembourser fait sortir de l’argent, mais ce n’est pas une charge. Seuls les intérêts, "+f(x.int)+", sont au compte de résultat."},
+ {q:"« Votre résultat est de "+f(x.rn)+", mais vous avez "+f(x.bqe)+" sur le compte. Pourquoi cette différence ? »",o:[["🧮","Il y a sûrement une erreur : les deux montants devraient être égaux"],["🔎","L’emprunt, le stock et les factures en attente changent le compte, pas le résultat"],["🧾","Les salaires sont comptés dans le résultat, mais pas payés par le compte"]],v:1,e:"C’est le cœur de la capsule : vendu ne veut pas dire encaissé, et argent reçu ne veut pas dire gagné."}]}
+function question(k){var q=QB()[k];js("<div class='card'><span class='tag'>🏦 Question "+(k+2)+" sur 5</span><h2>"+q.q+"</h2>"+q.o.map(function(x,j){return "<button class='o' onclick='rep("+k+","+j+")'><i>"+x[0]+"</i><span><b>"+x[1]+"</b></span></button>"}).join("")+"<div id='s'></div></div>");haut()}
+function rep(k,j){var q=QB()[k],b=$("m").querySelectorAll(".o");b.forEach(function(x){x.disabled=true});b[q.v].classList.add("juste");if(j==q.v)qok++;else b[j].classList.add("faux");
+ $("s").innerHTML=nb("<div class='msg "+(j==q.v?"g":"w2")+"' role='status'><b>"+(j==q.v?"✅ « Exactement ! »":"❌ « Pas tout à fait… »")+"</b> "+q.e+"</div><button class='btn' onclick='"+(k<3?"question("+(k+1)+")":"fin()")+"'>"+(k<3?"Question suivante →":"Sa décision 🥁")+"</button>");$("s").querySelector(".btn").focus({preventScroll:true});$("s").scrollIntoView({block:"nearest"})}
+
+var pg;
+function fin(){var x=calc(s),r=x.rn>=20,c=x.bqe>=30,d=score>=8,t,p;pg="";
+ if(r&&c&&d){t="🏆 Responsable stratège";p="« Vos chiffres sont solides et vous savez les lire. Je vous suis pour votre prochain projet ! »"}
+ else if(r&&c){t="📂 Bon gestionnaire, dossier à revoir";p="« Votre commerce se porte bien, mais vos documents sont mal rangés. Reprenez-les, et revenez me voir. »"}
+ else if(r){t="⚠️ Rentable, mais à court d’argent";p="« Vous gagnez de l’argent, mais où est-il ? Regardez votre stock, vos factures en attente et vos achats. »"}
+ else if(c){t="💤 Un compte rempli, un résultat trop faible";p="« Votre compte est rassurant, mais est-ce de l’argent gagné ou emprunté ? Travaillez vos ventes et vos charges. »"}
+ else{t="😬 Mission à retenter";p="« Le résultat et le compte sont trop justes. Rejouez, et testez d’autres décisions ! »"}
+ if(r&&c&&d)fete();$("docs").innerHTML="";
+ js("<div class='card'><span class='tag'>Le verdict</span><div class='big'>"+t+"</div><p style='text-align:center'>"+p+"</p><div class='trio'><div><b>"+(d?"✅ ":"")+score+" / 10</b><span>cartes bien rangées</span></div><div><b>"+qok+" / 5</b><span>questions de la banque</span></div><div><b>"+[r,c,d].filter(Boolean).length+" / 3</b><span>objectifs atteints</span></div></div>"+(rates.length?"<p class='tr'>À revoir</p>"+rates.map(function(k){return "<div class='msg w2'><b>"+LIG[k][1]+" :</b> "+OU[LIG[k][0]]+". "+POURQUOI[k]+"</div>"}).join(""):"<div class='msg g'>✨ Aucune carte mal rangée, bravo !</div>")+(d?"":"<p>Revoyez la vidéo, puis rejouez : l’objectif est de 8 cartes sur 10.</p>")+"<button class='btn' onclick='debut();haut()'>🔄 Rejouer et tester d’autres décisions</button></div><div class='card'><h2>🤔 Quel piège vous a eu, et pourquoi ?</h2><div class='mots'>"+["L’emprunt","Le stock","Les factures","Aucun"].map(function(z){return "<button class='pg' aria-pressed='false' onclick='piege(this)'>"+z+"</button>"}).join("")+"</div><p style='margin-top:12px'><label for='rep'>Et dans votre établissement, où voyez-vous ce piège ?</label></p><textarea id='rep'></textarea><p class='sub'>Votre réponse n’est pas enregistrée. Copiez-la pour la garder ou l’envoyer à votre formatrice.</p><button class='btn s' id='cop' onclick='copier()'>📋 Copier mon score et ma réponse</button>"+(LIEN_SIMULATEUR?"<button class='btn s' onclick='window.open(LIEN_SIMULATEUR)'>🎯 Bonus : Mission Résultat Net</button>":"")+"</div>");haut()}
+function fete(){if(calme)return;for(var k=0;k<70;k++){var c=document.createElement("i");c.className="conf";c.style.left=Math.random()*100+"vw";c.style.background=["#7c3aed","#ec4899","#f4b942","#22a05a","#0e6d80"][k%5];document.body.appendChild(c);c.animate([{transform:"translateY(0) rotate(0)"},{transform:"translateY(110vh) rotate("+(400+Math.random()*500)+"deg)"}],{duration:2200+Math.random()*1800,delay:Math.random()*700,easing:"ease-in",fill:"both"}).onfinish=(function(n){return function(){n.remove()}})(c)}}
+function piege(b){document.querySelectorAll(".pg").forEach(function(x){x.setAttribute("aria-pressed",x==b)});pg=b.textContent}
+function copier(){var x=calc(s),b=$("cop"),t="Mamie Tarte : "+score+"/10 cartes bien rangées, "+qok+"/5 à la banque. Résultat net : "+f(x.rn)+", argent sur le compte : "+f(x.bqe)+". À revoir : "+(rates.map(function(k){return LIG[k][1]}).join(", ")||"rien")+". Piège : "+(pg||"non précisé")+". Ma réponse : "+($("rep").value.trim()||"non précisée");
+ function oui(){b.textContent="Copié ✅"}function sec(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand("copy")}catch(e){}a.remove();b.textContent=r?"Copié ✅":"Copie impossible : sélectionnez votre texte"}
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(oui,sec);else sec()}
+debut();
+</script>
+</body>
+</html>
